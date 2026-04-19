@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo List</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+  <div id="app">
+    <h1>Список дел</h1>
+
+    <input v-model="newTodo" @keyup.enter="addTodo" placeholder="Новая задача..." />
+    <button @click="addTodo">Добавить</button>
+
+    <p>Всего: {{ todos.length }} | Выполнено: {{ doneCount }} | Осталось: {{ pendingCount }}</p>
+
+    <ul>
+      <li v-for="todo in todos" :key="todo.id">
+        <input type="checkbox" v-model="todo.done" />
+        <span :style="{ textDecoration: todo.done ? 'line-through' : 'none' }">
+          {{ todo.text }}
+        </span>
+        <button @click="removeTodo(todo.id)">✕</button>
+      </li>
+    </ul>
+
+    <p v-if="todos.length === 0">Задач нет. Добавь первую!</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
